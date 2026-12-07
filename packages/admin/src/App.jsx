@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate, NavLink } from 'react-router-dom';
 import { getToken, api } from './lib/api.js';
 import { useEffect, useState } from 'react';
+import { firstMenuPath, loadAccount } from './lib/account.js';
 import Login from './pages/Login.jsx';
 import Biens from './pages/Biens.jsx';
 import BienForm from './pages/BienForm.jsx';
@@ -12,14 +13,49 @@ import Agenda from './pages/Agenda.jsx';
 
 function ProtectedRoute({ children, menu = null }) {
   const [account, setAccount] = useState(undefined);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
   useEffect(() => {
+    let cancelled = false;
     if (!getToken()) { setAccount(null); return; }
-    api.get('/api/auth/me').then(setAccount).catch(() => setAccount(null));
-  }, []);
+    setAccount(undefined);
+    setError(false);
+    loadAccount(api).then(data => {
+      if (cancelled) return;
+      if (data === null && getToken()) setError(true);
+      else setAccount(data);
+    }).catch(() => {
+      if (!cancelled) setError(true);
+    });
+    return () => { cancelled = true; };
+  }, [attempt]);
+
   if (!getToken() || account === null) return <Navigate to="/login" replace />;
+  if (error) return (
+    <div style={{ padding: 32 }}>
+      <p>Impossible de vérifier les droits d’accès. Réessayez dans un instant.</p>
+      <button type="button" onClick={() => { setError(false); setAttempt(n => n + 1); }}>Réessayer</button>
+    </div>
+  );
   if (account === undefined) return <div style={{ padding: 32 }}>Chargement du compte…</div>;
-  if (menu && !account.menus?.includes(menu)) return <Navigate to={account.menus?.includes('pige') ? '/pige' : account.menus?.includes('agenda') ? '/agenda' : account.menus?.includes('biens') ? '/' : account.menus?.includes('demandes') ? '/leads' : account.menus?.includes('dashboard') ? '/dashboard' : '/no-access'} replace />;
+  if (menu && !account.menus.includes(menu)) return <Navigate to={firstMenuPath(account.menus)} replace />;
   return typeof children === 'function' ? children(account) : children;
+}
+
+function NoAccess({ account }) {
+  const destination = firstMenuPath(account.menus);
+  if (destination !== '/no-access') return <Navigate to={destination} replace />;
+  return (
+    <div style={{ padding: 32 }}>
+      <p>Aucun menu attribué. Contactez votre administrateur.</p>
+      <button type="button" onClick={() => window.location.reload()}>Revérifier mes accès</button>{' '}
+      <button type="button" onClick={() => {
+        localStorage.removeItem('immo_admin_token');
+        window.location.href = '/login';
+      }}>Déconnexion</button>
+    </div>
+  );
 }
 
 function IconBiens() {
@@ -92,7 +128,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Login />} />
-        <Route path="/no-access" element={<div style={{ padding: 32 }}>Aucun menu attribué. Contactez votre administrateur.</div>} />
+        <Route path="/no-access" element={<ProtectedRoute>{account => <NoAccess account={account} />}</ProtectedRoute>} />
         <Route
           path="/"
           element={
