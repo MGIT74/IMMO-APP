@@ -61,6 +61,11 @@ authRouter.post('/login', bloqueSiTropDechecs, async (req, res) => {
 });
 
 // Source de vérité du rôle pour l'interface, sans faire confiance au stockage local.
-authRouter.get('/me', requireAuth, (req, res) => {
+authRouter.get('/me', (req, res, next) => {
+  // Les droits de chaque session ne doivent jamais être mis en cache.
+  res.set('Cache-Control', 'private, no-store');
+  res.vary('Authorization');
+  next();
+}, requireAuth, (req, res) => {
   res.json({ id: req.user.id, email: req.user.email, role: req.user.role, menus: userMenus(req.user) });
 });
