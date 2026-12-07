@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../lib/api.js';
+import { firstMenuPath } from '../lib/account.js';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -14,8 +15,7 @@ export default function Login() {
     const data = await api.login(email, password);
     if (data.token) {
       localStorage.setItem('immo_admin_token', data.token);
-      const menu = ['biens', 'pige', 'agenda', 'demandes', 'dashboard'].find(m => data.menus?.includes(m));
-      navigate(({ biens: '/', pige: '/pige', agenda: '/agenda', demandes: '/leads', dashboard: '/dashboard' })[menu] || '/no-access');
+      navigate(firstMenuPath(data.menus), { replace: true });
     } else {
       setError(data.error || 'Connexion impossible.');
     }
