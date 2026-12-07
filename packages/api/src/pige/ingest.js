@@ -1,5 +1,6 @@
 import { prisma } from '../db.js';
 import { runActor, estimateCost, zonesPourRecherche } from './apify.js';
+import { messageErreurPige, enregistrerErreurPige } from './errors.js';
 
 /* ---------- Helpers ---------- */
 
@@ -389,7 +390,11 @@ export async function executerRecherche(rechercheId) {
       where: { id: runRow.id },
       data: {
         statut: 'ok',
-        apifyRunId: apifyRunIds.join(','),
+        // Le schéma historique était limité à 191 caractères ; conserver au moins les runs récents.
+        apifyRunId: apifyRunIds.reduceRight((ids, id) => {
+          const next = ids ? `${id},${ids}` : id;
+          return next.length <= 191 ? next : ids;
+        }, ''),
         annoncesRecues: total,
         annoncesNouvelles: nouveaux,
         annoncesMaj: maj,
@@ -403,10 +408,14 @@ export async function executerRecherche(rechercheId) {
     });
     return { runId: runRow.id, zones: zones.filter(Boolean).length || zones.length, nouveaux, maj, telephones, total };
   } catch (err) {
-    await prisma.pigeRun.update({
-      where: { id: runRow.id },
-      data: { statut: 'error', erreur: String(err.message ?? err), finishedAt: new Date() },
-    });
-    throw err;
+    const message = messageErreurPige(err);
+    console.error(`[pige] Recherche ${rechercheId}, run ${runRow.id} : ${message}`);
+    try {
+      await enregistrerErreurPige(prisma, runRow.id, message);
+    } catch (journalError) {
+      console.error(`[pige] Impossible de journaliser le run ${runRow.id} : ${messageErreurPige(journalError)}`);
+    }
+    // L'API et n8n doivent recevoir la vraie erreur et non l'erreur de journalisation.
+    throw new Error(message, { cause: err });
   }
 }
