@@ -81,6 +81,9 @@ export async function runActor(recherche, ville = null) {
 
   const run = await client.actor(actorId).call(input, { maxItems: input.max_items || 200 });
 
+  if (run.status !== 'SUCCEEDED') {
+    throw new Error(`Apify : exécution ${run.status} (run ${run.id})${run.statusMessage ? ' — ' + run.statusMessage : ''}`);
+  }
   const { items } = await client.dataset(run.defaultDatasetId).listItems();
   return { apifyRunId: run.id, items, usageTotalUsd: run.usageTotalUsd ?? null };
 }
