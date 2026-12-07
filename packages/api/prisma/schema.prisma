@@ -188,7 +188,7 @@ model PigeRun {
   annoncesRecues    Int           @default(0)
   annoncesNouvelles Int           @default(0)
   annoncesMaj       Int           @default(0)
-  erreur            String?
+  erreur            String? @db.Text
   coutUsd           Float? // coût estimé du run (annonces + téléphones)
   startedAt         DateTime      @default(now())
   finishedAt        DateTime?
