@@ -118,6 +118,7 @@ model Lead {
   createdAt DateTime @default(now())
 
   evenements LeadEvenement[]
+  mcpMailDrafts McpMailDraft[]
 }
 
 // Journal CRM du prospect (appels, notes, changements de statut...)
@@ -302,4 +303,82 @@ model PigeHistoriquePrix {
   annonce   PigeAnnonce @relation(fields: [annonceId], references: [id], onDelete: Cascade)
   prix      Float
   date      DateTime    @default(now())
+}
+
+
+// ===================== AUTOMATISATION MCP =====================
+// Les jetons et codes OAuth ne sont stockés que sous forme de hachages.
+model McpOAuthClient {
+  id           String   @id
+  redirectUris Json
+  createdAt    DateTime @default(now())
+}
+
+model McpAuthorizationCode {
+  id          Int       @id @default(autoincrement())
+  codeHash    String    @unique
+  userId      Int
+  clientId    String
+  redirectUri String    @db.Text
+  challenge   String
+  resource    String
+  scope       String
+  expiresAt   DateTime
+  consumedAt  DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model McpSession {
+  id               Int       @id @default(autoincrement())
+  userId           Int
+  clientId         String
+  resource         String
+  scope            String
+  accessHash       String    @unique
+  refreshHash      String    @unique
+  expiresAt        DateTime
+  refreshExpiresAt DateTime
+  revokedAt        DateTime?
+  createdAt        DateTime  @default(now())
+
+  @@index([userId])
+  @@index([refreshExpiresAt])
+}
+
+model McpAction {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  clientId    String
+  tool        String
+  requestKey  String
+  payloadHash String
+  resultId    Int?
+  createdAt   DateTime @default(now())
+
+  @@unique([userId, tool, requestKey])
+}
+
+model McpMailDraft {
+  id           Int       @id @default(autoincrement())
+  leadId       Int
+  lead         Lead      @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  userId       Int
+  clientId     String
+  destinataire String
+  sujet        String
+  message      String    @db.Text
+  statut       String    @default("brouillon") // brouillon | envoi | incertain | envoye | annule
+  version      Int       @default(0)
+  approvedBy   Int?
+  approvedAt   DateTime?
+  sentAt       DateTime?
+  messageId    String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([leadId])
+  @@index([statut, createdAt])
 }
