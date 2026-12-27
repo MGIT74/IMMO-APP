@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api.js';
+import McpPanel from '../components/McpPanel.jsx';
 
 const MODULES = [
   ['biens', 'Biens', 'Catalogue immobilier et fiches des biens'],
@@ -68,6 +69,7 @@ export default function Settings() {
         <button type="submit">Enregistrer</button>
       </form>
     </section>
+    <McpPanel />
     <section style={panel}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 20 }}>
         <div><h2 style={{ margin: '0 0 6px', fontSize: 21 }}>Gestion des utilisateurs</h2><p className="muted" style={{ margin: 0 }}>Choisissez un rôle et attribuez précisément les menus accessibles.</p></div>
