@@ -20,6 +20,7 @@ const TYPE_EVT = {
   note: ['✎', 'Note'],
   statut: ['↻', 'Statut'],
   suggestion: ['⇄', 'Bien proposé'],
+  email: ['✉', 'Email envoyé'],
 };
 
 /* ---------- Drawer prospect ---------- */
