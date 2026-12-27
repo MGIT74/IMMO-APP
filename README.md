@@ -77,3 +77,7 @@ Connectez-vous sur l'admin avec l'email/mot de passe défini dans `packages/api/
 - Export CSV des demandes
 - Filtres (ville, type, prix) sur la liste publique des biens
 
+
+## Automatisations IA — serveur MCP
+
+Voir [le guide de connexion et de déploiement](docs/MCP.md). Les assistants ChatGPT et Claude peuvent consulter le catalogue et les demandes, créer des biens en brouillon et préparer des emails. L'envoi demeure une action de l'administrateur dans Réglages.
