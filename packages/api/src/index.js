@@ -13,6 +13,8 @@ import { settingsRouter } from './routes/settings.js';
 import { uploadsRouter } from './routes/uploads.js';
 import { pigeAdminRouter, pigeIngestRouter } from './routes/pige.js';
 import { demarrerCronPige } from './pige/cron.js';
+import { prisma } from './db.js';
+import { installMcp } from './mcp/index.js';
 
 const app = express();
 
@@ -41,6 +43,9 @@ app.use('/api/admin/users', usersRouter);
 app.use('/api/admin/uploads', requireAuth, requireMenu('biens'), uploadsRouter);
 app.use('/api/admin/pige', requireAuth, pigeAdminRouter);
 app.use('/api/pige', pigeIngestRouter);
+
+// MCP distant et file de validation des emails (administrateurs uniquement).
+installMcp(app, { db: prisma, requireAuth, requireAdmin });
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 
