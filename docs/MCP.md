@@ -109,6 +109,7 @@ admin ni mot de passe n'est partagé avec l'assistant.
 | lister_biens | Catalogue paginé avec filtres |
 | consulter_bien | Fiche et données immobilières factuelles |
 | creer_bien_brouillon | Crée une fiche à compléter, jamais publique |
+| importer_photos_bkeys | Copie les images Bkeys dans un brouillon, sans doublons |
 | lister_demandes | Liste des demandes nouvelles/à contacter par défaut |
 | consulter_demande | Message, bien concerné et statut des brouillons |
 | preparer_reponse_email | Enregistre une réponse à valider, sans l'envoyer |
@@ -119,6 +120,29 @@ réponse personnalisée pour chacune, uniquement d'après les fiches du catalogu
 Ne pas inventer d'information manquante. Les outils de création utilisent une
 référence d'opération stable pour empêcher les répétitions involontaires.
 Les brouillons de biens se retrouvent dans le menu Biens et restent masqués.
+
+### Photos des biens Bkeys
+
+L'outil `importer_photos_bkeys` prend l'identifiant du bien, son titre exact et
+1 à 10 URL JPEG d'une même galerie du CDN Bkeys autorisé. Il télécharge et
+convertit les photos en WebP dans `UPLOADS_DIR` (par défaut `uploads`), les
+ajoute après les photos existantes et ne publie pas la fiche. Les redirections,
+les autres hôtes et les fichiers trop volumineux sont refusés. Un réessai ne
+crée pas de doublons. Cette évolution n'exige aucune migration Prisma ni nouvelle
+dépendance ; redémarrer l'API puis actualiser le connecteur ChatGPT/Claude.
+
+Pour les 14 brouillons importés le 31/12/2026, le manifeste vérifié des galeries
+est dans `packages/api/scripts/bkeys-photos-2026-12-31.json`. En secours, depuis
+`packages/api`, avec les mêmes variables et répertoire de stockage que l'API :
+
+```sh
+node scripts/import-bkeys-photos.js          # vérifie les titres et affiche les quantités
+node scripts/import-bkeys-photos.js --apply  # télécharge puis associe les images
+```
+
+Ne pas lancer sur une autre base : les identifiants sont propres au catalogue
+Ambassadeur Immo. Les fiches doivent rester en brouillon jusqu'au contrôle des
+galeries. Le script ne modifie aucun autre champ et ne publie rien.
 
 ## 4. Envoyer une réponse
 

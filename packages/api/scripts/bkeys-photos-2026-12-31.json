@@ -1,0 +1,137 @@
+[
+  {
+    "bienId": 4,
+    "titreAttendu": "Appartement T3 – Genève Parc 2",
+    "photos": [
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/c8b0236c-2ce9-4eea-903e-3c53540794e4/8ff78896d6254bf79ca5f346c023b6c3-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/c8b0236c-2ce9-4eea-903e-3c53540794e4/db24331a7ecf4848a09f21f48f682caa-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/c8b0236c-2ce9-4eea-903e-3c53540794e4/28e77e6f0cdf463d9d5c5fc0175f7c12-main.jpg"
+    ]
+  },
+  {
+    "bienId": 5,
+    "titreAttendu": "Appartement T4 – Perle du Lac",
+    "photos": [
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/a327e5d6-bbcf-4de2-8ef3-35761a45d7ff/b892b6add10745a1b5bb165ff88bcc2d-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/a327e5d6-bbcf-4de2-8ef3-35761a45d7ff/ed283a6a98ea419a9108a2c9621ea4b9-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/a327e5d6-bbcf-4de2-8ef3-35761a45d7ff/d73af460c99f4434aeae765e9f20bc88-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/a327e5d6-bbcf-4de2-8ef3-35761a45d7ff/fb4a9c1792744128b2739c495b97ac15-main.jpg"
+    ]
+  },
+  {
+    "bienId": 6,
+    "titreAttendu": "VENDU – Appartement T4 Genève Parc",
+    "photos": [
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/de1607f0-411e-4274-b73a-4688f02ca40c/2fcf2e4528c44b94a4a9c6940e886db9-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/de1607f0-411e-4274-b73a-4688f02ca40c/a55c543416f642a2b8e9fd5cc987f1ab-main.jpg"
+    ]
+  },
+  {
+    "bienId": 7,
+    "titreAttendu": "Appartement T2 – Genève Parc",
+    "photos": [
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/30a24aac-e2bb-4823-92d9-961f904875e3/8084c5933dfb4532a05fcf7c848b0cf3-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/30a24aac-e2bb-4823-92d9-961f904875e3/54064b35fcbd4b84b24d3b1be5ab9ad3-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/30a24aac-e2bb-4823-92d9-961f904875e3/9b44086a70a04b99a60c5d93df8d3993-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/30a24aac-e2bb-4823-92d9-961f904875e3/61a093cf577948e8ac2ee13c0714e435-main.jpg"
+    ]
+  },
+  {
+    "bienId": 8,
+    "titreAttendu": "Appartement T4 – Genève Parc 2 (terrasse et balcon)",
+    "photos": [
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/d4418b2e-cfe1-4f03-bc10-e0155fafe479/88adab4ac203430fb4a464656f043bdb-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/d4418b2e-cfe1-4f03-bc10-e0155fafe479/a1fe8c5ce09e498aac9330e784b193b2-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/d4418b2e-cfe1-4f03-bc10-e0155fafe479/e52ae6ea00db458c95d86b9d54a1a317-main.jpg"
+    ]
+  },
+  {
+    "bienId": 9,
+    "titreAttendu": "Appartement T4 – Genève Parc 2 (avec parking)",
+    "photos": [
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/944098a9-055c-45eb-8eae-324cd014212e/63a06c4450f04a17aa1cb4dfc4c485d5-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/944098a9-055c-45eb-8eae-324cd014212e/a39490f4e7c742e19f9894ad918217c5-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/944098a9-055c-45eb-8eae-324cd014212e/0f8ea596c5414931abe036090d881138-main.jpg"
+    ]
+  },
+  {
+    "bienId": 10,
+    "titreAttendu": "Appartement T4 – Cœur Ambilly",
+    "photos": [
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/bc88ebb0-2a78-4778-b7b8-c5819621b501/a415be8a5ebe4c0fb96f6614def1593f-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/bc88ebb0-2a78-4778-b7b8-c5819621b501/eb9bc47626714bf1ab30ef91a101a58d-main.jpg"
+    ]
+  },
+  {
+    "bienId": 11,
+    "titreAttendu": "Appartement T3 avec jardin – XIII Concise",
+    "photos": [
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/4424c1b9-24e9-4b34-a0c3-a749c8188f85/b61df4fd94174b48a42e53e798c699b8-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/4424c1b9-24e9-4b34-a0c3-a749c8188f85/cd49e8fcc6724eb9a8c3ab7f7bd13539-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/4424c1b9-24e9-4b34-a0c3-a749c8188f85/5febbba5d61447c4940bd8db3fb429ed-main.jpg"
+    ]
+  },
+  {
+    "bienId": 12,
+    "titreAttendu": "Appartement T4 avec jardin – XIII Concise",
+    "photos": [
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/9a400102-c719-4c1c-b000-d81fe12755bd/03660b0d80d44121a99fcaa929fc93f3-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/9a400102-c719-4c1c-b000-d81fe12755bd/b4aad9b49a5d40d3b49233fa91947507-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/9a400102-c719-4c1c-b000-d81fe12755bd/c1b2f979a6a94e2192e933301bc71880-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/9a400102-c719-4c1c-b000-d81fe12755bd/64600a916471460c84b3b675e89fb0d3-main.jpg"
+    ]
+  },
+  {
+    "bienId": 13,
+    "titreAttendu": "Appartement T5 d’exception – XIII Concise",
+    "photos": [
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/3b919099-6a44-47af-90f9-7f81872397bd/8aef97625c8742d1af1ae07c47c58a95-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/3b919099-6a44-47af-90f9-7f81872397bd/521b4686ca3c45a2b486c32209d17293-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/3b919099-6a44-47af-90f9-7f81872397bd/34e79530fe20485fb90765e8fd9c8669-main.jpg"
+    ]
+  },
+  {
+    "bienId": 14,
+    "titreAttendu": "Appartement T4 – Patio Saint-Joseph",
+    "photos": [
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/1cb10091-09d1-47dd-88fa-88851b0f09cb/0ae68866067142bba6be3ad5cc23069a-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/1cb10091-09d1-47dd-88fa-88851b0f09cb/e4dc712151e7424cacb2ad13cc34ea38-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/1cb10091-09d1-47dd-88fa-88851b0f09cb/f7843e57455141cab69b645966ce285e-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/1cb10091-09d1-47dd-88fa-88851b0f09cb/e8f6e0db1cbb4b3287af83eab3fa1c3c-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/1cb10091-09d1-47dd-88fa-88851b0f09cb/e46368d298ee447b95ee6441e2d759e2-main.jpg"
+    ]
+  },
+  {
+    "bienId": 15,
+    "titreAttendu": "Appartement T3 cabine – La Ferme des Pistes",
+    "photos": [
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/72245363-fa23-4a08-bafc-8138c8aaee3a/c83127156ae7460db0159a24b4e235ad-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/72245363-fa23-4a08-bafc-8138c8aaee3a/6dcb0c15b8fa4613a4e597a2d93310be-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/72245363-fa23-4a08-bafc-8138c8aaee3a/68e53ba373d34ec0a23e4bd7aad67678-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/72245363-fa23-4a08-bafc-8138c8aaee3a/dd61ddc71a404eddb1b42992165d5911-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/72245363-fa23-4a08-bafc-8138c8aaee3a/a5dc43efd6334ba5863c05ed811e478c-main.jpg"
+    ]
+  },
+  {
+    "bienId": 16,
+    "titreAttendu": "Attique T5 d’exception – La Ferme des Pistes",
+    "photos": [
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/7ad1dcb9-e0ac-45e1-95e6-2c688eccf087/215e4ac80cd54e76a67034da7f1a41d0-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/7ad1dcb9-e0ac-45e1-95e6-2c688eccf087/eb8ae02786e74d0396511fb80786e0c0-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/7ad1dcb9-e0ac-45e1-95e6-2c688eccf087/5a9daa0d90d94675a8f2957cd64f2cf7-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/7ad1dcb9-e0ac-45e1-95e6-2c688eccf087/01915ceda3b648c98f9dda1b5a264883-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/7ad1dcb9-e0ac-45e1-95e6-2c688eccf087/abac2b53336d4fdcbed855627b26a83e-main.jpg"
+    ]
+  },
+  {
+    "bienId": 17,
+    "titreAttendu": "Appartement T3 – Le Quark (localisation à vérifier)",
+    "photos": [
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/a5edc467-a706-4e20-a8b8-c3fcc2ee5317/a5832df24fee454993b2c5cc2418b37e-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/a5edc467-a706-4e20-a8b8-c3fcc2ee5317/d4286a316b8149c2b667a059054fe60e-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/a5edc467-a706-4e20-a8b8-c3fcc2ee5317/9babd5d94a9c47f580163af1e5ea371f-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/a5edc467-a706-4e20-a8b8-c3fcc2ee5317/adb28668d97e4e93a1debbbc8db1702d-main.jpg",
+      "https://bkeys-uk-thmbs.s3.eu-west-2.amazonaws.com/a5edc467-a706-4e20-a8b8-c3fcc2ee5317/e40ff452c4c54a38aeb8545c5f86883b-main.jpg"
+    ]
+  }
+]
